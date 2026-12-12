@@ -157,11 +157,11 @@ selected_movie_name = st.selectbox(
 if st.button('Recommend'):
     names, posters = recommend(selected_movie_name)
 
-    if st.button("✨ Recommend Movies"):
+    if st.button("Recommend"):
         with st.spinner("Best recommendations dhundh rahe hain..."):
             names, posters = recommend(selected_movie_name)
 
-        st.markdown("### 🔥 Top 5 Recommended Movies")
+     if st.markdown("### 🔥 Top 5 Recommended Movies")
         cols = st.columns(5, gap="medium")
         for idx, col in enumerate(cols):
             with col:
