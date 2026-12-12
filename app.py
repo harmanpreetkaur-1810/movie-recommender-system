@@ -34,7 +34,23 @@ def recommend(movie):
 
 movies_dict = pickle.load(open('movie_dict.pkl', 'rb'))
 movies = pd.DataFrame(movies_dict)
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+
+import glob
+
+@st.cache_resource
+def get_similarity():
+  parts = sorted(
+      glob.glob("similarity_parts/part_*.bin"),
+      key=lambda x: int(x.split("_")[1].split(".")[0]),
+  )
+  raw = bytearray()
+  for p in parts:
+    with open(p, "rb") as f:
+      raw.extend(f.read())
+  return pickle.loads(bytes(raw))
+
+
+similarity = get_similarity()
 
 st.title('Movie Recommender System')
 
